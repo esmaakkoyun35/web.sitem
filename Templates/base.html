@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ data.profile.site_title }} — {{ data.profile.name }}</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%236f42d8'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='%23ffffff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Esma Akkoyun'un kişisel dijital günlüğü, fotoğraf galerisi, interaktif gezi haritası ve yazılım portföyü.">
+
+  <!-- Türkçe tam karakter destekli yazı tipleri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet İnteraktif Harita -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Üst okuma ilerleme çubuğu -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Yumuşak ambiyans baloncukları -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Üst Navigasyon -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="#top" class="brand" aria-label="Ana sayfa">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <strong>Benim Dijital Dünyam</strong>
+          <small>Esma Akkoyun</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Site bölümleri">
+        <a href="#hakkimda" data-nav="hakkimda">Hakkımda</a>
+        <a href="#balik-burcu" data-nav="balik-burcu">Balık</a>
+        <a href="#ilgi-alanlarim" data-nav="ilgi-alanlarim">İlgi Alanları</a>
+        <a href="#muzik-ruhhali" data-nav="muzik-ruhhali">Müzik</a>
+        <a href="#kesfettigim-yerler" data-nav="kesfettigim-yerler">Haritam</a>
+        <a href="#galeri" data-nav="galeri">Galeri</a>
+        <a href="#dunya-hayalim" data-nav="dunya-hayalim">Dünya</a>
+        <a href="#hedeflerim" data-nav="hedeflerim">Hedefler</a>
+        <a href="#sosyal-hayatim" data-nav="sosyal-hayatim">Sosyal</a>
+        <a href="#projelerim" data-nav="projelerim">Projeler</a>
+        <a href="#ziyaretci-defteri" data-nav="ziyaretci-defteri">Defter</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="photoModal">
+          <span class="btn-plus">+</span> Anı Ekle
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-spark">✦ &nbsp; Yaşayan Bir Dijital Günlük &nbsp; ✦</p>
+        <h3>{{ data.profile.site_title }}</h3>
+        <p class="footer-quote">“{{ data.profile.tagline }}”</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#balik-burcu">Balık Burcu</a>
+        <a href="#ilgi-alanlarim">İlgi Alanlarım</a>
+        <a href="#muzik-ruhhali">Müzik &amp; Ruh Hâli</a>
+        <a href="#kesfettigim-yerler">Keşfettiğim Yerler</a>
+        <a href="#galeri">Fotoğraf Galerim</a>
+        <a href="#dunya-hayalim">Dünya Hayalim</a>
+        <a href="#hedeflerim">Hedeflerim</a>
+        <a href="#sosyal-hayatim">Sosyal Hayatım</a>
+        <a href="#projelerim">Projelerim</a>
+        <a href="#ziyaretci-defteri">Ziyaretçi Defteri</a>
+      </div>
+
+      <div class="footer-meta">
+        <span>© 2026 {{ data.profile.name }} · Python &amp; Flask ile sevgiyle tasarlandı</span>
+        <span class="footer-pill">Veriler yerel olarak <code>data/diary_data.json</code> dosyasında saklanır</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hızlı Ekleme Düğmesi -->
+  <div class="fab-wrap" id="fabWrap">
+    <div class="fab-menu" id="fabMenu" aria-hidden="true">
+      <button type="button" class="fab-item" data-open-modal="photoModal">
+        <span>📸</span> Fotoğraf Ekle
+      </button>
+      <button type="button" class="fab-item" data-open-modal="placeModal">
+        <span>📍</span> Gezi Anısı Ekle
+      </button>
+      <button type="button" class="fab-item" data-open-modal="piscesNoteModal">
+        <span>🌙</span> İç Dünya Notu
+      </button>
+    </div>
+    <button type="button" class="fab-main" id="fabToggle" aria-label="Hızlı ekleme menüsü" title="Yeni fotoğraf veya anı ekle">
+      <span class="fab-icon">+</span>
+    </button>
+  </div>
+
+  <!-- Bildirim (Toast) -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Modallar -->
+  {% include "partials/modals.html" ignore missing %}
+  {% block modals %}{% endblock %}
+
+  <!-- Uygulama verisi -->
+  <script id="initialDiaryData" type="application/json">{{ data | tojson }}</script>
+
+  <!-- Leaflet JS (İnternet yoksa zarif yedek görünüm devreye girer) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

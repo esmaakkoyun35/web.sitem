@@ -1,0 +1,468 @@
+<!-- Lightbox (Fotoğraf Büyük Görüntüleyici) -->
+<div class="modal-backdrop lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lightbox-dialog">
+    <button type="button" class="modal-close" data-close-modal="lightboxModal" aria-label="Kapat">×</button>
+    <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Önceki fotoğraf">‹</button>
+    <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Sonraki fotoğraf">›</button>
+
+    <div class="lightbox-media">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    <div class="lightbox-info">
+      <div class="lightbox-meta-row">
+        <span class="mood-chip mood-chip-light" id="lightboxCategory"></span>
+        <span class="lightbox-sample-tag" id="lightboxSampleTag" hidden>İlham Görseli</span>
+        <time id="lightboxDate"></time>
+      </div>
+      <h3 id="lightboxTitle"></h3>
+      <p class="lightbox-location" id="lightboxLocation"></p>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <div class="lightbox-footer">
+        <button type="button" class="btn btn-ghost-danger btn-sm" id="lightboxDeleteBtn">Bu Fotoğrafı Kaldır</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fotoğraf Ekle Modal -->
+<div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3>📸 Fotoğraf Galerisine Ekle</h3>
+        <p>Kendi çektiğin bir fotoğrafı ve arkasındaki anıyı yükle.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="photoModal" aria-label="Kapat">×</button>
+    </div>
+
+    <form id="photoForm" class="modal-form" enctype="multipart/form-data">
+      <label class="upload-dropzone" id="photoDropzone">
+        <input type="file" name="image" id="photoFileInput" accept="image/png,image/jpeg,image/webp,image/gif" required hidden>
+        <div class="dropzone-empty" id="photoDropEmpty">
+          <span class="drop-icon">☁️</span>
+          <strong>Fotoğraf seçmek için tıkla</strong>
+          <small>veya buraya sürükle · PNG, JPG, WEBP, GIF (en fazla 16 MB)</small>
+        </div>
+        <img id="photoPreviewImg" class="dropzone-preview" alt="Seçilen fotoğraf önizlemesi" hidden>
+      </label>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="photoTitle">Başlık *</label>
+          <input type="text" id="photoTitle" name="title" placeholder="Örn: Göl Kenarında Gün Batımı" required>
+        </div>
+        <div class="form-field">
+          <label for="photoLocation">Yer / Şehir</label>
+          <input type="text" id="photoLocation" name="location" placeholder="Örn: Bolu · Abant">
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="photoCategory">Kategori</label>
+          <select id="photoCategory" name="category">
+            <option value="Anılar">Anılar</option>
+            <option value="Seyahat">Seyahat</option>
+            <option value="Doğa">Doğa</option>
+            <option value="Şehir">Şehir</option>
+            <option value="Günlük">Günlük</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="photoDate">Tarih</label>
+          <input type="date" id="photoDate" name="date">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="photoCaption">Kısa Anı / Açıklama</label>
+        <textarea id="photoCaption" name="caption" rows="3" placeholder="Bu kareyi çekerken ne hissediyordun?"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="photoModal">Vazgeç</button>
+        <button type="submit" class="btn btn-primary">Galerime Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Gezi Anısı Ekle Modal -->
+<div class="modal-backdrop" id="placeModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card modal-card-wide">
+    <div class="modal-head">
+      <div>
+        <h3>📍 Yeni Gezi Anısı Ekle</h3>
+        <p>Listeden bir şehir seç veya koordinat gir; istersen kendi fotoğrafını da ekle.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="placeModal" aria-label="Kapat">×</button>
+    </div>
+
+    <form id="placeForm" class="modal-form" enctype="multipart/form-data">
+      <div class="form-field">
+        <label for="quickCitySelect">Hızlı Şehir Seçici (İsteğe bağlı)</label>
+        <select id="quickCitySelect">
+          <option value="">— Türkiye veya dünya şehri seçerek otomatik doldur —</option>
+          <option value="İstanbul|Marmara|41.0082|28.9784">İstanbul (Marmara)</option>
+          <option value="İzmir|Ege|38.4237|27.1428">İzmir (Ege)</option>
+          <option value="Antalya|Akdeniz|36.8969|30.7133">Antalya (Akdeniz)</option>
+          <option value="Kapadokya / Nevşehir|İç Anadolu|38.6431|34.8289">Kapadokya / Nevşehir (İç Anadolu)</option>
+          <option value="Trabzon|Karadeniz|41.0027|39.7168">Trabzon (Karadeniz)</option>
+          <option value="Bursa|Marmara|40.1885|29.0610">Bursa (Marmara)</option>
+          <option value="Eskişehir|İç Anadolu|39.7667|30.5256">Eskişehir (İç Anadolu)</option>
+          <option value="Mardin|Güneydoğu Anadolu|37.3212|40.7245">Mardin (Güneydoğu Anadolu)</option>
+          <option value="Muğla / Fethiye|Ege|36.6217|29.1164">Muğla / Fethiye (Ege)</option>
+          <option value="Rize|Karadeniz|41.0201|40.5234">Rize (Karadeniz)</option>
+          <option value="Adana|Akdeniz|37.0000|35.3213">Adana (Akdeniz)</option>
+          <option value="Konya|İç Anadolu|37.8746|32.4932">Konya (İç Anadolu)</option>
+          <option value="Van|Doğu Anadolu|38.4942|43.3832">Van (Doğu Anadolu)</option>
+          <option value="Erzurum|Doğu Anadolu|39.9000|41.2700">Erzurum (Doğu Anadolu)</option>
+          <option value="Paris|Avrupa|48.8566|2.3522">Paris (Fransa)</option>
+          <option value="Roma|Avrupa|41.9028|12.4964">Roma (İtalya)</option>
+          <option value="Tokyo|Asya|35.6762|139.6503">Tokyo (Japonya)</option>
+        </select>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="placeName">Şehir / Yer Adı *</label>
+          <input type="text" id="placeName" name="name" placeholder="Örn: Kapadokya" required>
+        </div>
+        <div class="form-field">
+          <label for="placeRegion">Bölge / Ülke</label>
+          <input type="text" id="placeRegion" name="region" placeholder="Örn: İç Anadolu">
+        </div>
+      </div>
+
+      <div class="form-grid-3">
+        <div class="form-field">
+          <label for="placeLat">Enlem (Lat) *</label>
+          <input type="text" id="placeLat" name="lat" placeholder="38.6431" required>
+        </div>
+        <div class="form-field">
+          <label for="placeLng">Boylam (Lng) *</label>
+          <input type="text" id="placeLng" name="lng" placeholder="34.8289" required>
+        </div>
+        <div class="form-field">
+          <label for="placeDate">Tarih</label>
+          <input type="date" id="placeDate" name="date">
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="placeMood">Ruh Hâli</label>
+          <input type="text" id="placeMood" name="mood" placeholder="Örn: Büyülü &amp; Huzurlu">
+        </div>
+        <div class="form-field">
+          <label for="placeHighlight">Öne Çıkan Detay</label>
+          <input type="text" id="placeHighlight" name="highlight" placeholder="Örn: Balonlar ve gün doğumu">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="placeNote">Gezi Notum</label>
+        <textarea id="placeNote" name="note" rows="3" placeholder="Bu yerde yaşadığın en güzel anı neydi?"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="placeImageInput">Bu Anıya Fotoğraf Ekle (İsteğe bağlı — galeriye de eklenir)</label>
+        <input type="file" id="placeImageInput" name="image" accept="image/png,image/jpeg,image/webp,image/gif" class="file-input-clean">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="placeModal">Vazgeç</button>
+        <button type="submit" class="btn btn-primary">Haritaya Ekle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Mevcut Şehir Anısı Düzenle Modal -->
+<div class="modal-backdrop" id="editPlaceModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="editPlaceHeading">✎ Şehir Anısını Düzenle</h3>
+        <p>Tarihi, ruh hâlini ve kendi anı notunu güncelle.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="editPlaceModal" aria-label="Kapat">×</button>
+    </div>
+
+    <form id="editPlaceForm" class="modal-form">
+      <input type="hidden" id="editPlaceId">
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="editPlaceDate">Tarih / Etiket</label>
+          <input type="text" id="editPlaceDate" name="date" placeholder="Örn: Yaz 2025">
+        </div>
+        <div class="form-field">
+          <label for="editPlaceMood">Ruh Hâli</label>
+          <input type="text" id="editPlaceMood" name="mood">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="editPlaceHighlight">Öne Çıkan Detay</label>
+        <input type="text" id="editPlaceHighlight" name="highlight">
+      </div>
+      <div class="form-field">
+        <label for="editPlaceNote">Anı Notum</label>
+        <textarea id="editPlaceNote" name="note" rows="4"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="editPlaceModal">Vazgeç</button>
+        <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Balık Burcu İç Dünya Notu Modal -->
+<div class="modal-backdrop" id="piscesNoteModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3>🌙 İç Dünya Notu Bırak</h3>
+        <p>Bir duygunu, hayalini ya da bugün sana iyi gelen bir cümleyi sakla.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="piscesNoteModal" aria-label="Kapat">×</button>
+    </div>
+
+    <form id="piscesNoteForm" class="modal-form">
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="noteTitle">Başlık *</label>
+          <input type="text" id="noteTitle" name="title" placeholder="Örn: Bugünün küçük mucizesi" required>
+        </div>
+        <div class="form-field">
+          <label for="noteMood">Ruh Hâli</label>
+          <select id="noteMood" name="mood">
+            <option value="Hayalperest">Hayalperest</option>
+            <option value="İlham Dolu">İlham Dolu</option>
+            <option value="Huzurlu">Huzurlu</option>
+            <option value="Duygusal">Duygusal</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="noteContent">Notun *</label>
+        <textarea id="noteContent" name="content" rows="4" placeholder="Aklından geçenleri yaz..." required></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="piscesNoteModal">Vazgeç</button>
+        <button type="submit" class="btn btn-primary">Günlüğe Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Proje Ekle Modal -->
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3>💻 Yeni Proje Ekle</h3>
+        <p>Yazılım veya TÜBİTAK çalışmalarını portföyüne ekle.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="projectModal" aria-label="Kapat">×</button>
+    </div>
+
+    <form id="projectForm" class="modal-form">
+      <div class="form-field">
+        <label for="projTitle">Proje Adı *</label>
+        <input type="text" id="projTitle" name="title" required placeholder="Örn: Akıllı Seyahat Planlayıcı">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="projCategory">Kategori</label>
+          <select id="projCategory" name="category">
+            <option value="Yazılım">Yazılım</option>
+            <option value="TÜBİTAK">TÜBİTAK</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="projStatus">Durum</label>
+          <select id="projStatus" name="status">
+            <option value="Geliştiriliyor">Geliştiriliyor</option>
+            <option value="Planlanıyor">Planlanıyor</option>
+            <option value="Yayında">Yayında</option>
+            <option value="Tamamlandı">Tamamlandı</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="projTags">Etiketler (virgülle ayır)</label>
+        <input type="text" id="projTags" name="tags" placeholder="Python, Flask, Yapay Zekâ">
+      </div>
+      <div class="form-field">
+        <label for="projDesc">Açıklama *</label>
+        <textarea id="projDesc" name="description" rows="3" required placeholder="Bu proje hangi problemi çözüyor?"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="projectModal">Vazgeç</button>
+        <button type="submit" class="btn btn-primary">Projeyi Ekle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Sosyal Etkinlik Ekle Modal -->
+<div class="modal-backdrop" id="socialModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3>✨ Sosyal Hayat Anısı Ekle</h3>
+        <p>Gençlik Meclisi, gönüllülük veya yeni bir etkinliğini kaydet.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="socialModal" aria-label="Kapat">×</button>
+    </div>
+
+    <form id="socialForm" class="modal-form">
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="socCategory">Kategori</label>
+          <select id="socCategory" name="category">
+            <option value="Gençlik Meclisi">Gençlik Meclisi</option>
+            <option value="Gönüllülük">Gönüllülük</option>
+            <option value="Etkinlikler">Etkinlikler</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="socPeriod">Dönem / Yıl</label>
+          <input type="text" id="socPeriod" name="period" placeholder="2026">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="socTitle">Başlık *</label>
+        <input type="text" id="socTitle" name="title" required placeholder="Örn: Gençlik Zirvesi Gönüllülüğü">
+      </div>
+      <div class="form-field">
+        <label for="socHighlight">Öne Çıkanlar</label>
+        <input type="text" id="socHighlight" name="highlight" placeholder="Ekip Ruhu · İletişim · Deneyim">
+      </div>
+      <div class="form-field">
+        <label for="socDesc">Açıklama *</label>
+        <textarea id="socDesc" name="description" rows="3" required placeholder="Bu deneyim sana neler kattı?"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="socialModal">Vazgeç</button>
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Şehre Çoklu Fotoğraf Ekle Modal -->
+<div class="modal-backdrop" id="cityPhotoModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="cityPhotoModalHeading">📸 Şehre Fotoğraf Ekle</h3>
+        <p>Bu fotoğraf hem şehir albümüne hem de ana fotoğraf galerine eklenecek.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="cityPhotoModal" aria-label="Kapat">×</button>
+    </div>
+
+    <form id="cityPhotoForm" class="modal-form" enctype="multipart/form-data">
+      <input type="hidden" id="cityPhotoPlaceId">
+      <div class="form-field">
+        <label for="cityPhotoFile">Fotoğraf Seç *</label>
+        <input type="file" id="cityPhotoFile" name="image" accept="image/png,image/jpeg,image/webp,image/gif" class="file-input-clean" required>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="cityPhotoDate">Tarih</label>
+          <input type="date" id="cityPhotoDate" name="date">
+        </div>
+        <div class="form-field">
+          <label for="cityPhotoCaption">Kısa Açıklama</label>
+          <input type="text" id="cityPhotoCaption" name="caption" placeholder="Örn: Gün batımı yürüyüşü">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="cityPhotoModal">Vazgeç</button>
+        <button type="submit" class="btn btn-primary">Albüme Ekle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Anlık Müzik & Ruh Hâli Düzenle Modal -->
+<div class="modal-backdrop" id="musicNowModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3>🎧 Ruh Hâlimi &amp; Şarkımı Güncelle</h3>
+        <p>Şu an ne dinlediğini ve nasıl hissettiğini paylaş.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="musicNowModal" aria-label="Kapat">×</button>
+    </div>
+
+    <form id="musicNowForm" class="modal-form">
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="musicMoodInput">Anlık Ruh Hâli</label>
+          <input type="text" id="musicMoodInput" name="current_mood" placeholder="Örn: Hayalperest &amp; Enerjik">
+        </div>
+        <div class="form-field">
+          <label for="musicArtistInput">Sanatçı / Liste</label>
+          <input type="text" id="musicArtistInput" name="current_artist" placeholder="Örn: Akustik Listem">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="musicTrackInput">Şu An Çalan Parça</label>
+        <input type="text" id="musicTrackInput" name="current_track" placeholder="Örn: Yağmur Sesi &amp; Piyano">
+      </div>
+      <div class="form-field">
+        <label for="musicVibeInput">Kısa Not</label>
+        <textarea id="musicVibeInput" name="vibe_note" rows="2" placeholder="Bu şarkı sana ne hissettiriyor?"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="musicNowModal">Vazgeç</button>
+        <button type="submit" class="btn btn-primary">Güncelle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Favori Çalma Listesi Ekle Modal -->
+<div class="modal-backdrop" id="playlistModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3>🎵 Yeni Çalma Listesi Ekle</h3>
+        <p>Favori modlarını ve şarkılarını dijital dünyana kaydet.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="playlistModal" aria-label="Kapat">×</button>
+    </div>
+
+    <form id="playlistForm" class="modal-form">
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="plTitle">Liste Adı *</label>
+          <input type="text" id="plTitle" name="title" required placeholder="Örn: Yaz Akşamı Şarkıları">
+        </div>
+        <div class="form-field">
+          <label for="plMood">Ruh Hâli Etiketi</label>
+          <input type="text" id="plMood" name="mood" placeholder="Örn: Huzur / Yolculuk">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="plTracks">Öne Çıkan Türler / Şarkılar</label>
+        <input type="text" id="plTracks" name="tracks" placeholder="Örn: Indie · Akustik · Gece melodileri">
+      </div>
+      <div class="form-field">
+        <label for="plDesc">Açıklama</label>
+        <textarea id="plDesc" name="description" rows="2" placeholder="Bu listeyi ne zaman dinliyorsun?"></textarea>
+      </div>
+      <div class="form-field">
+        <label for="plLink">Spotify / YouTube Bağlantısı (İsteğe bağlı)</label>
+        <input type="url" id="plLink" name="link" placeholder="https://...">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" data-close-modal="playlistModal">Vazgeç</button>
+        <button type="submit" class="btn btn-primary">Listeyi Ekle</button>
+      </div>
+    </form>
+  </div>
+</div>

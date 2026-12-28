@@ -1,0 +1,740 @@
+{
+  "profile": {
+    "site_title": "Benim Dijital Dünyam",
+    "name": "Esma Akkoyun",
+    "role": "1. Sınıf Yazılım Mühendisliği Öğrencisi",
+    "zodiac": "Balık Burcu",
+    "tagline": "Kod yazarken mantığım, deklanşöre basarken kalbim konuşur.",
+    "hero_bio": "Merhaba, ben Esma! Yazılım dünyasına yeni adım atan meraklı bir mühendis adayı, yeni şehirlerin ışığını yakalamayı seven bir fotoğraf tutkunu ve hayallerinin peşinden yürüyen bir Balık burcuyum. Burası benim küçük ama kalabalık iç dünyam.",
+    "about_paragraphs": [
+      "Hayatı keşfetmeyi, yeni şeyler öğrenmeyi ve kendime her gün yeni bir şey katmayı seven biriyim. Teknolojiye duyduğum merakla yazılım dünyasında kendimi geliştirirken, fotoğrafçılık ve seyahat sayesinde farklı yerleri, kültürleri ve hikâyeleri keşfetmeyi seviyorum. Benim için her yeni deneyim, yeni bir başlangıç ve unutulmaz bir anı demek.",
+      "Birinci sınıf Yazılım Mühendisliği öğrencisiyim. Aynı hafta içinde bir algoritmayı çözmeye çalışabilir, motosiklet ve bisiklet rotaları hayal edebilir, müzik eşliğinde halay çekip dans edebilir ya da gün batımında tek bir kareyi yakalamak için durup bekleyebilirim.",
+      "Yeni kültürler tanımak, farklı şehirlerin sokaklarını adımlamak ve gönüllü çalışmalarla insanlara dokunmak bana hem ilham hem de yön veriyor. Bu dijital dünyada ilgi alanlarımı, deneyimlerimi ve öğrenme yolculuğumu bir araya getiriyorum."
+    ],
+    "quick_facts": [
+      {
+        "label": "Bölüm",
+        "value": "Yazılım Mühendisliği · 1. Sınıf"
+      },
+      {
+        "label": "Burç",
+        "value": "Balık · Hayalperest & Sezgisel"
+      },
+      {
+        "label": "Tutku",
+        "value": "Fotoğrafçılık, Seyahat & Teknoloji"
+      },
+      {
+        "label": "Rota",
+        "value": "13 Şehir · 6 Dünya Hayali"
+      }
+    ]
+  },
+  "pisces": {
+    "quote": "Hayal gücü geniş, duygularıyla yaşayan ve küçük detaylarda büyük anlamlar bulan bir Balık burcuyum.",
+    "element": "Su · 19 Şubat – 20 Mart",
+    "ruling_mood": "Hayal Gücü · Empati · Estetik",
+    "traits": [
+      {
+        "title": "Sezgisel & Derin",
+        "description": "Bir mekânın havasını, bir şarkının sakladığı duyguyu ve insanların söyleyemediklerini ilk anda hissederim."
+      },
+      {
+        "title": "Hayalperest Ama Üretken",
+        "description": "Hayallerimi yalnızca gökyüzünde bırakmam; fotoğraf karelerine, defter sayfalarına ve kod satırlarına taşırım."
+      },
+      {
+        "title": "Empati Kurabilen",
+        "description": "Farklı hikâyeleri dinlemekten, gönüllü çalışmalarda yer almaktan ve yeni bakış açıları keşfetmekten beslenirim."
+      },
+      {
+        "title": "Estetik Arayışında",
+        "description": "Mor bir gün batımı, eski bir sokak lambası ya da temiz bir arayüz tasarımı; güzelliğin her hâli beni mutlu eder."
+      }
+    ],
+    "notes": [
+      {
+        "id": "pnote-1",
+        "mood": "Hayalperest",
+        "date": "2026-12-18",
+        "title": "Gece yarısı ve yıldızlar",
+        "content": "Kod yazarken arka planda yağmur sesi açtığımda hem odaklanıyorum hem de zihnim yeni yolculuklar kuruyor."
+      },
+      {
+        "id": "pnote-2",
+        "mood": "İlham Dolu",
+        "date": "2026-12-09",
+        "title": "Küçük detayların büyüsü",
+        "content": "Bazen en güzel fotoğraf anı, hiç planlamadığın bir ara sokakta ışığın tam doğru açıdan düştüğü o üç saniye."
+      },
+      {
+        "id": "pnote-3",
+        "mood": "Huzurlu",
+        "date": "2026-11-27",
+        "title": "Kendime bir not",
+        "content": "Acele etmene gerek yok. Öğrendiğin her şey, tanıdığın her şehir ve tanıştığın her insan seni tam olman gereken yere taşıyor."
+      }
+    ]
+  },
+  "interests": [
+    {
+      "id": "int-photo",
+      "name": "Fotoğrafçılık",
+      "icon": "camera",
+      "accent": "amethyst",
+      "tagline": "Anları zamana karşı saklama sanatı",
+      "description": "Işığın, gölgenin ve doğal duyguların peşindeyim. Şehir sokakları, gün batımları ve spontane portreler en sevdiğim kareler."
+    },
+    {
+      "id": "int-moto",
+      "name": "Motosiklet",
+      "icon": "bike-moto",
+      "accent": "plum",
+      "tagline": "Rüzgârla yarışan özgürlük hissi",
+      "description": "Açık yolun verdiği özgürlük, odaklanma ve denge duygusu bana müthiş bir enerji veriyor."
+    },
+    {
+      "id": "int-horse",
+      "name": "Binicilik",
+      "icon": "horse",
+      "accent": "lilac",
+      "tagline": "Doğayla sessiz ve güçlü bir bağ",
+      "description": "Atlarla kurulan güven, ritim ve dinginlik; kalabalık günlerden sonra ruhumu en çok tazeleyen deneyimlerden biri."
+    },
+    {
+      "id": "int-ski",
+      "name": "Kayak",
+      "icon": "ski",
+      "accent": "indigo",
+      "tagline": "Bembeyaz zirvelerde adrenalin",
+      "description": "Soğuk dağ havası, hız ve dengenin birleşimi... İsviçre Alpleri'nde kayak yapmak en güzel hayallerimden."
+    },
+    {
+      "id": "int-bicycle",
+      "name": "Bisiklet",
+      "icon": "bicycle",
+      "accent": "lavender",
+      "tagline": "Yavaş keşfetmenin en keyifli yolu",
+      "description": "Şehri kendi tempomda gezmek, kulaklığımı takıp yeni sokaklardan geçmek bana iyi geliyor."
+    },
+    {
+      "id": "int-music",
+      "name": "Müzik",
+      "icon": "music",
+      "accent": "rose",
+      "tagline": "Her anımın görünmez arka planı",
+      "description": "Kod yazarken, yolculuğa çıkarken ya da hayal kurarken mutlaka ruh hâlime eşlik eden bir çalma listem vardır."
+    },
+    {
+      "id": "int-dance",
+      "name": "Dans & Halay",
+      "icon": "dance",
+      "accent": "orchid",
+      "tagline": "Halay çekmek, eğlenmek ve anın tadını çıkarmak",
+      "description": "Kelimeye sığmayan enerjiyi ritimle dışa vurmak, halay çekmek ve anın neşesini paylaşmak bana müthiş iyi geliyor."
+    },
+    {
+      "id": "int-travel",
+      "name": "Seyahat",
+      "icon": "compass",
+      "accent": "violet",
+      "tagline": "Yeni şehirler ve kültürler keşfetmek",
+      "description": "Farklı coğrafyalar, yerel kültürler ve yeni hikâyeler... Haritada işaretlediğim her yer beni biraz daha büyütüyor."
+    },
+    {
+      "id": "int-software",
+      "name": "Yazılım",
+      "icon": "code",
+      "accent": "deep",
+      "tagline": "Yazılım ve teknoloji dünyasını öğrenmek",
+      "description": "Bir problemi analiz edip yaratıcı bir çözüm üretmek ve bu site gibi kişisel dünyalar inşa etmek beni çok mutlu ediyor."
+    },
+    {
+      "id": "int-lang",
+      "name": "Yeni Diller",
+      "icon": "language",
+      "accent": "lavender",
+      "tagline": "Her yeni dil yeni bir pencere",
+      "description": "Farklı diller öğrenerek dünyadaki insanlarla ve kültürlerle daha derin bağlar kurmayı hedefliyorum."
+    },
+    {
+      "id": "int-target",
+      "name": "Poligon",
+      "icon": "target",
+      "accent": "plum",
+      "tagline": "Hedef odaklı aktiviteler ve konsantrasyon",
+      "description": "Nefes kontrolü, odaklanma ve denge gerektiren poligon deneyimi bana hem disiplin hem heyecan katıyor."
+    },
+    {
+      "id": "int-friends",
+      "name": "Dostluklar",
+      "icon": "friends",
+      "accent": "rose",
+      "tagline": "Yeni insanlarla tanışmak ve güzel bağlar kurmak",
+      "description": "Her yeni sohbet, yeni bir bakış açısı ve güzel dostluklar demek. Birlikte gülmeyi ve üretmeyi seviyorum."
+    }
+  ],
+  "places": [
+    {
+      "id": "city-kahramanmaras",
+      "name": "Kahramanmaraş",
+      "region": "Akdeniz",
+      "lat": 37.5753,
+      "lng": 36.9228,
+      "date": "Anı Defterimden",
+      "mood": "Sıcak & Samimi",
+      "highlight": "Kültürü, doğası ve kendine özgü dokusu",
+      "note": "Tarihi dokusu ve güçlü kültürüyle keşfetmekten keyif aldığım duraklardan biri. Buraya ait kendi fotoğraflarımı ve yeni notlarımı ekleyeceğim.",
+      "photo": "/static/images/gallery-travel.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-kahramanmaras-0",
+          "url": "/static/images/gallery-travel.jpg",
+          "caption": "Kültürü, doğası ve kendine özgü dokusu",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-gaziantep",
+      "name": "Gaziantep",
+      "region": "Güneydoğu Anadolu",
+      "lat": 37.0662,
+      "lng": 37.3833,
+      "date": "Anı Defterimden",
+      "mood": "Canlı & Renkli",
+      "highlight": "Tarihi sokaklar, mutfak kültürü ve enerji",
+      "note": "Her sokağında ayrı bir renk ve hikâye saklı. Fotoğraf çekmek için ışığı ve dokusu çok ilham verici.",
+      "photo": "/static/images/gallery-travel.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-gaziantep-0",
+          "url": "/static/images/gallery-travel.jpg",
+          "caption": "Tarihi sokaklar, mutfak kültürü ve enerji",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-kilis",
+      "name": "Kilis",
+      "region": "Güneydoğu Anadolu",
+      "lat": 36.7184,
+      "lng": 37.1212,
+      "date": "Anı Defterimden",
+      "mood": "Sakin & İçten",
+      "highlight": "Taş sokaklar ve samimi atmosfer",
+      "note": "Küçük ama sıcak dokusuyla yolculuk rotamda özel bir yer tutan şehir.",
+      "photo": "/static/images/gallery-nature.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-kilis-0",
+          "url": "/static/images/gallery-nature.jpg",
+          "caption": "Taş sokaklar ve samimi atmosfer",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-sanliurfa",
+      "name": "Şanlıurfa",
+      "region": "Güneydoğu Anadolu",
+      "lat": 37.1591,
+      "lng": 38.7969,
+      "date": "Anı Defterimden",
+      "mood": "Büyülü & Tarihi",
+      "highlight": "Kadim tarih, gün batımı ve mistik atmosfer",
+      "note": "Taş kemerler arasından süzülen akşam ışığı ve binlerce yıllık geçmişiyle hafızamda derin iz bırakan şehir.",
+      "photo": "/static/images/gallery-travel.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-sanliurfa-0",
+          "url": "/static/images/gallery-travel.jpg",
+          "caption": "Kadim tarih, gün batımı ve mistik atmosfer",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-osmaniye",
+      "name": "Osmaniye",
+      "region": "Akdeniz",
+      "lat": 37.0742,
+      "lng": 36.2476,
+      "date": "Anı Defterimden",
+      "mood": "Doğal & Ferah",
+      "highlight": "Yeşil tepeler ve Akdeniz esintisi",
+      "note": "Geçtiğim ve keşfettiğim güzel rotalardan biri; doğasıyla sakin bir nefes alanı.",
+      "photo": "/static/images/gallery-nature.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-osmaniye-0",
+          "url": "/static/images/gallery-nature.jpg",
+          "caption": "Yeşil tepeler ve Akdeniz esintisi",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-kayseri",
+      "name": "Kayseri",
+      "region": "İç Anadolu",
+      "lat": 38.7312,
+      "lng": 35.4787,
+      "date": "Anı Defterimden",
+      "mood": "Heyecanlı & Serin",
+      "highlight": "Erciyes silüeti ve kayak hayalleri",
+      "note": "Dağ manzarası ve kış atmosferiyle kayak tutkuma çok yakışan şehirlerden biri.",
+      "photo": "/static/images/gallery-nature.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-kayseri-0",
+          "url": "/static/images/gallery-nature.jpg",
+          "caption": "Erciyes silüeti ve kayak hayalleri",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-ankara",
+      "name": "Ankara",
+      "region": "İç Anadolu",
+      "lat": 39.9334,
+      "lng": 32.8597,
+      "date": "Anı Defterimden",
+      "mood": "Dinamik & İlham Verici",
+      "highlight": "Kültür, gençlik enerjisi ve başkent ruhu",
+      "note": "Gençlik etkinlikleri, kültürel durakları ve düzenli şehir ritmiyle bana hep dinamizm katan şehir.",
+      "photo": "/static/images/gallery-world.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-ankara-0",
+          "url": "/static/images/gallery-world.jpg",
+          "caption": "Kültür, gençlik enerjisi ve başkent ruhu",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-kirikkale",
+      "name": "Kırıkkale",
+      "region": "İç Anadolu",
+      "lat": 39.8468,
+      "lng": 33.5153,
+      "date": "Anı Defterimden",
+      "mood": "Keşif Dolu",
+      "highlight": "Anadolu yolları üzerindeki durak",
+      "note": "Yol hikâyelerimde yer alan ve haritamda izini bıraktığım şehirlerden biri.",
+      "photo": "/static/images/gallery-nature.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-kirikkale-0",
+          "url": "/static/images/gallery-nature.jpg",
+          "caption": "Anadolu yolları üzerindeki durak",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-kirsehir",
+      "name": "Kırşehir",
+      "region": "İç Anadolu",
+      "lat": 39.1425,
+      "lng": 34.1709,
+      "date": "Anı Defterimden",
+      "mood": "Huzurlu & Kültürel",
+      "highlight": "Bozkırın ortasında sıcak kültür",
+      "note": "Anadolu müziğinin ve misafirperverliğin hissedildiği anlamlı bir keşif noktası.",
+      "photo": "/static/images/gallery-travel.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-kirsehir-0",
+          "url": "/static/images/gallery-travel.jpg",
+          "caption": "Bozkırın ortasında sıcak kültür",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-yozgat",
+      "name": "Yozgat",
+      "region": "İç Anadolu",
+      "lat": 39.8181,
+      "lng": 34.8147,
+      "date": "Anı Defterimden",
+      "mood": "Sakin & Nostaljik",
+      "highlight": "Geniş gökyüzü ve sade güzellik",
+      "note": "Sakin atmosferi ve yol boyunca uzanan manzaralarıyla hafızama kaydedilen bir diğer şehir.",
+      "photo": "/static/images/gallery-nature.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-yozgat-0",
+          "url": "/static/images/gallery-nature.jpg",
+          "caption": "Geniş gökyüzü ve sade güzellik",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-cankiri",
+      "name": "Çankırı",
+      "region": "İç Anadolu",
+      "lat": 40.6013,
+      "lng": 33.6134,
+      "date": "Anı Defterimden",
+      "mood": "Meraklı & Keyifli",
+      "highlight": "Tarihi dokular ve keşif rotası",
+      "note": "Haritadaki pinlerimden biri; her yeni şehir yeni bir anı sayfası demek.",
+      "photo": "/static/images/gallery-travel.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-cankiri-0",
+          "url": "/static/images/gallery-travel.jpg",
+          "caption": "Tarihi dokular ve keşif rotası",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-bolu",
+      "name": "Bolu",
+      "region": "Karadeniz",
+      "lat": 40.735,
+      "lng": 31.6061,
+      "date": "Anı Defterimden",
+      "mood": "Büyülü & Huzurlu",
+      "highlight": "Göller, çam ormanları ve sisli sabahlar",
+      "note": "Doğanın en şiirsel hâllerinden biri. Fotoğraf makinesiyle saatlerce dolaşmak isteyeceğim bir huzur durağı.",
+      "photo": "/static/images/gallery-nature.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-bolu-0",
+          "url": "/static/images/gallery-nature.jpg",
+          "caption": "Göller, çam ormanları ve sisli sabahlar",
+          "date": "Anı Defterimden"
+        }
+      ]
+    },
+    {
+      "id": "city-kocaeli",
+      "name": "Kocaeli (İzmit)",
+      "region": "Marmara",
+      "lat": 40.8533,
+      "lng": 29.8815,
+      "date": "Anı Defterimden",
+      "mood": "Hareketli & Sahil",
+      "highlight": "Deniz kıyısı, teknoloji ve ulaşım ağı",
+      "note": "Hem doğa hem şehir enerjisini bir arada hissettiğim, Marmara rotamdaki özel duraklardan biri.",
+      "photo": "/static/images/gallery-world.jpg",
+      "custom": false,
+      "photos": [
+        {
+          "id": "cph-city-kocaeli-0",
+          "url": "/static/images/gallery-world.jpg",
+          "caption": "Deniz kıyısı, teknoloji ve ulaşım ağı",
+          "date": "Anı Defterimden"
+        }
+      ]
+    }
+  ],
+  "dream_countries": [
+    {
+      "id": "country-france",
+      "name": "Fransa",
+      "city": "Paris & Lyon",
+      "lat": 48.8566,
+      "lng": 2.3522,
+      "badge": "FR",
+      "status": "Hayalim",
+      "theme": "Sanat, Mimari & Romantizm",
+      "note": "Paris'in mor gün batımında Seine kıyısında yürümek, müzeleri gezmek ve bol bol analog fotoğraf çekmek istiyorum.",
+      "wishlist": "Eyfel gün batımı · Louvre · Montmartre sokakları"
+    },
+    {
+      "id": "country-usa",
+      "name": "Amerika",
+      "city": "New York & San Francisco",
+      "lat": 40.7128,
+      "lng": -74.006,
+      "badge": "US",
+      "status": "Hayalim",
+      "theme": "Teknoloji, Çeşitlilik & Enerji",
+      "note": "Teknoloji dünyasının kalbini yerinde görmek, farklı kültürleri tek bir caddede deneyimlemek ve büyük hayallerime yakın olmak istiyorum.",
+      "wishlist": "Silikon Vadisi · Central Park · Brooklyn Köprüsü"
+    },
+    {
+      "id": "country-germany",
+      "name": "Almanya",
+      "city": "Münih & Berlin",
+      "lat": 52.52,
+      "lng": 13.405,
+      "badge": "DE",
+      "status": "Planlıyorum",
+      "theme": "Mühendislik, Kültür & Düzen",
+      "note": "Mühendislik kültürü, üniversite projeleri ve tarihi şehirleriyle hem eğitim hem keşif açısından çok merak ettiğim bir ülke.",
+      "wishlist": "Erasmus hedefi · Berlin sokak sanatı · Bavyera doğası"
+    },
+    {
+      "id": "country-italy",
+      "name": "İtalya",
+      "city": "Roma, Floransa & Venedik",
+      "lat": 43.7696,
+      "lng": 11.2558,
+      "badge": "IT",
+      "status": "Hayalim",
+      "theme": "Estetik, Tarih & Yaşam Sevinci",
+      "note": "Her köşesi tablo gibi görünen sokaklar, sıcak ışıklar ve sanat tarihinin canlı izleri... Tam bir fotoğrafçı cenneti!",
+      "wishlist": "Floransa gün batımı · Kolezyum · Venedik kanalları"
+    },
+    {
+      "id": "country-switzerland",
+      "name": "İsviçre",
+      "city": "Zürih & Zermatt",
+      "lat": 46.8182,
+      "lng": 8.2275,
+      "badge": "CH",
+      "status": "Hayalim",
+      "theme": "Alpler, Kayak & Sonsuz Huzur",
+      "note": "Karlı dağlarda kayak yapmak, panoramik tren yolculuklarına çıkmak ve ayna gibi göllerin kenarında sessizliği dinlemek istiyorum.",
+      "wishlist": "Alp kayak pistleri · Glacier Express · Interlaken"
+    },
+    {
+      "id": "country-japan",
+      "name": "Japonya",
+      "city": "Tokyo & Kyoto",
+      "lat": 35.6762,
+      "lng": 139.6503,
+      "badge": "JP",
+      "status": "Hayalim",
+      "theme": "Gelenek, Gelecek & Estetik",
+      "note": "Bir yanda ileri teknoloji, diğer yanda kiraz çiçekleri ve huzurlu tapınaklar... Ruhumun en çok merak ettiği uzak diyar.",
+      "wishlist": "Sakura mevsimi · Kyoto sokakları · Tokyo geceleri"
+    }
+  ],
+  "photos": [
+    {
+      "id": "photo-esma-1",
+      "title": "Benim Fotoğrafım",
+      "location": "Benim Dijital Dünyam",
+      "date": "2026-12-22",
+      "category": "Anılar",
+      "caption": "Çünkü bazı anlar vardır ki kelimelerle anlatılmaz, sadece bir fotoğrafla yaşatılır.",
+      "image": "/static/images/esma-fotograf.jpg",
+      "sample": false
+    },
+    {
+      "id": "photo-sample-1",
+      "title": "Dijital Günlüğün İlk Sayfası",
+      "location": "Çalışma Masam",
+      "date": "2026-12-20",
+      "category": "Günlük",
+      "caption": "Kameram, defterim ve lavanta kokulu sessiz akşamlar... Yeni fikirlerin en sevdiğim başlangıcı.",
+      "image": "/static/images/hero-diary.jpg",
+      "sample": true
+    },
+    {
+      "id": "photo-sample-2",
+      "title": "Sisli Göl ve Lila Gün Batımı",
+      "location": "Bolu · İlham Karesi",
+      "date": "2026-11-12",
+      "category": "Doğa",
+      "caption": "Gölün durgun suyunda gökyüzünün lila ve gül tonlarına dönüşmesini izlemek gibi bir huzur...",
+      "image": "/static/images/gallery-nature.jpg",
+      "sample": true
+    },
+    {
+      "id": "photo-sample-3",
+      "title": "Taş Kemerlerde Akşam Işığı",
+      "location": "Anadolu Yolu · İlham Karesi",
+      "date": "2026-10-28",
+      "category": "Seyahat",
+      "caption": "Her yol yeni bir ışık, her durak saklanmaya değer başka bir hikâye getiriyor.",
+      "image": "/static/images/gallery-travel.jpg",
+      "sample": true
+    },
+    {
+      "id": "photo-sample-4",
+      "title": "Mor Salkımlı Hayal Sokaklar",
+      "location": "Dünya Hayalim · İlham Karesi",
+      "date": "2026-10-05",
+      "category": "Şehir",
+      "caption": "Bir gün kendi objektifimden Avrupa ve Japonya sokaklarını bu galeride biriktireceğim.",
+      "image": "/static/images/gallery-world.jpg",
+      "sample": true
+    },
+    {
+      "id": "photo-sample-5",
+      "title": "Balık Burcunun İç Dünyası",
+      "location": "Hayal & Yıldızlar",
+      "date": "2026-09-19",
+      "category": "Anılar",
+      "caption": "İçimdeki hayal dünyasını, sezgilerimi ve sakinliğimi anlatan özel bir illüstrasyon.",
+      "image": "/static/images/pisces-world.jpg",
+      "sample": true
+    }
+  ],
+  "goals": [
+    {
+      "id": "goal-1",
+      "phase": "01 · Şu An",
+      "title": "Güçlü Yazılım Temeli",
+      "description": "Python, algoritmalar, veri yapıları ve web geliştirme konularında sağlam bir temel oluşturup düzenli projeler üretmek.",
+      "done": false
+    },
+    {
+      "id": "goal-2",
+      "phase": "02 · Yakın Gelecek",
+      "title": "TÜBİTAK & Gerçek Hayat Projeleri",
+      "description": "Topluma ve eğitime fayda sağlayan özgün yazılım projeleri geliştirerek araştırma kültürümü büyütmek.",
+      "done": false
+    },
+    {
+      "id": "goal-3",
+      "phase": "03 · Üniversite Yılları",
+      "title": "Uluslararası Deneyim & Staj",
+      "description": "Yabancı dilimi geliştirip Erasmus veya uluslararası staj fırsatlarıyla farklı ülkelerde mühendislik deneyimi kazanmak.",
+      "done": false
+    },
+    {
+      "id": "goal-4",
+      "phase": "04 · Büyük Hayal",
+      "title": "İlham Veren Mühendis & Gezgin",
+      "description": "Teknolojiyle değer üreten, dünyayı gezen, fotoğraf çekmeye ve gençlere ilham olmaya devam eden bir kariyer kurmak.",
+      "done": false
+    }
+  ],
+  "social": [
+    {
+      "id": "soc-1",
+      "category": "Gençlik Meclisi",
+      "title": "Aktif Gençlik Temsiliyeti",
+      "period": "Aktif",
+      "description": "Gençlerin fikirlerini duyurmak, ortak projeler üretmek ve şehre değer katan çalışmalarda sorumluluk almak bana ekip ruhunu ve liderliği öğretiyor.",
+      "highlight": "İletişim · Ekip Çalışması · Organizasyon"
+    },
+    {
+      "id": "soc-2",
+      "category": "Gönüllülük",
+      "title": "Toplumsal Katkı & Dayanışma",
+      "period": "Sürekli",
+      "description": "Birlikte üretmenin, paylaşmanın ve bir başkasının yüzünde tebessüm bırakmanın en gerçek başarı olduğuna inanıyorum.",
+      "highlight": "Empati · Sosyal Sorumluluk · Dayanışma"
+    },
+    {
+      "id": "soc-3",
+      "category": "Etkinlikler",
+      "title": "Teknoloji, Kültür & Topluluk Buluşmaları",
+      "period": "Devam Ediyor",
+      "description": "Söyleşilere, atölyelere ve kültür etkinliklerine katılarak yeni insanlarla tanışmayı, ufkumu genişletmeyi ve notlar almayı seviyorum.",
+      "highlight": "Merak · Ağ Kurma · Sürekli Öğrenme"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "category": "Yazılım",
+      "status": "Yayında",
+      "title": "Benim Dijital Dünyam",
+      "description": "Python ve Flask altyapısıyla geliştirdiğim; fotoğraf galerisi, interaktif Türkiye & dünya haritası ve kişisel günlük modüllerine sahip yaşayan web sitem.",
+      "tags": [
+        "Python",
+        "Flask",
+        "HTML/CSS",
+        "JavaScript",
+        "Leaflet"
+      ],
+      "year": "2026"
+    },
+    {
+      "id": "proj-2",
+      "category": "TÜBİTAK",
+      "status": "Geliştiriliyor",
+      "title": "TÜBİTAK Araştırma & Teknoloji Çalışmam",
+      "description": "Gerçek bir probleme yenilikçi ve uygulanabilir bir mühendislik çözümü sunmayı hedefleyen TÜBİTAK proje sürecim. Detayları ve yeni çıktıları buradan paylaşacağım.",
+      "tags": [
+        "TÜBİTAK",
+        "Araştırma",
+        "Algoritma",
+        "Problem Çözme"
+      ],
+      "year": "2026"
+    },
+    {
+      "id": "proj-3",
+      "category": "Yazılım",
+      "status": "Planlanıyor",
+      "title": "Seyahat & Fotoğraf Günlüğü Arşivi",
+      "description": "Gezdiğim şehirlerden aldığım fotoğrafları etiketleme, rota çizme ve anı kartlarına dönüştürme üzerine geliştireceğim yeni modül.",
+      "tags": [
+        "Python",
+        "JSON",
+        "Görsel Arşiv",
+        "UI/UX"
+      ],
+      "year": "2027"
+    }
+  ],
+  "music": {
+    "current_mood": "Hayalperest & İlham Dolu",
+    "current_track": "Gece Melodileri & Yağmur Sesi",
+    "current_artist": "Kod Yazma Modum",
+    "vibe_note": "Kulaklığımı takıp yeni şehir rotaları kurarken veya Python yazarken ruh hâlime eşlik eden sesler.",
+    "playlists": [
+      {
+        "id": "pl-coding",
+        "title": "Gece Kod Yazma Modu",
+        "mood": "Odak",
+        "tracks": "Lo-fi beats · Piyano · Yağmur ambiyansı",
+        "description": "Algoritma çözerken ve yeni projeler geliştirirken zihnimi sakinleştiren liste.",
+        "link": ""
+      },
+      {
+        "id": "pl-roadtrip",
+        "title": "Yolculuk & Gün Batımı",
+        "mood": "Özgürlük",
+        "tracks": "Akustik pop · Indie · Yol şarkıları",
+        "description": "Motosiklet, bisiklet ya da şehirlerarası yolculuklarda camdan dışarı bakmalık melodiler.",
+        "link": ""
+      },
+      {
+        "id": "pl-pisces",
+        "title": "Balık Burcu Hayal Saatleri",
+        "mood": "Duygusal",
+        "tracks": "Soft vokaller · Dream pop · Nostaljik notalar",
+        "description": "Fotoğraf düzenlerken ve günlük yazarken iç dünyama en çok yakışan parçalar.",
+        "link": ""
+      }
+    ]
+  },
+  "guestbook": [
+    {
+      "id": "gb-1",
+      "name": "Esma",
+      "mood": "💜",
+      "date": "2026-12-27",
+      "message": "Dijital dünyama hoş geldin! Buraya küçük bir selam, bir öneri ya da tatlı bir not bırakabilirsin."
+    },
+    {
+      "id": "gb-2",
+      "name": "Bir Yol Arkadaşı",
+      "mood": "✨",
+      "date": "2026-12-27",
+      "message": "Mor ve lila tonları, harita ve fotoğraf galerisi çok samimi olmuş. Yeni şehirlerin fotoğraflarını merakla bekliyoruz!"
+    }
+  ],
+  "fun_counter": {
+    "count": 20
+  }
+}

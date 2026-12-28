@@ -1,0 +1,567 @@
+{% extends "base.html" %}
+
+{% macro interest_icon(icon_name) -%}
+  {% if icon_name == 'camera' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+  {% elif icon_name == 'bike-moto' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M8.5 16.5H13l3-6h2.5"/><path d="M10 10.5h3.5l1.5 3"/><path d="M14.5 7.5H17l1.5 9"/></svg>
+  {% elif icon_name == 'horse' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4c-1.5 0-2.5 1-3 2l-4 1-3.5 3.5c-1 1-1.5 2.5-1.5 4V20h5v-3.5l2.5-1.5 1 5h3.5v-6l1.5-2.5c.8-1.5.5-4.5-1.5-7.5z"/><circle cx="15.5" cy="8.5" r="0.7" fill="currentColor"/></svg>
+  {% elif icon_name == 'ski' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="4.5" r="1.8"/><path d="M4 18.5 20 14"/><path d="m11 10 3.5-2 2 3.5-3.5 2-2.5 3.5"/><path d="M9.5 11.5 6 16.5"/></svg>
+  {% elif icon_name == 'bicycle' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 10 10h5l3.5 6.5"/><path d="M10 10 12 16.5h6.5"/><path d="M14 7h2.5"/></svg>
+  {% elif icon_name == 'music' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+  {% elif icon_name == 'dance' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M7 9.5c2 0 3.5 1 5 1s3-2 5-3"/><path d="M12 10.5 10.5 16 7 20"/><path d="M12 10.5 15 15l2 5"/></svg>
+  {% elif icon_name == 'compass' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
+  {% elif icon_name == 'language' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+  {% elif icon_name == 'target' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+  {% elif icon_name == 'friends' %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M14.5 19a4 4 0 0 1 6 0"/></svg>
+  {% else %}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+  {% endif %}
+{%- endmacro %}
+
+{% block content %}
+<!-- ==================== HERO ==================== -->
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-content reveal">
+      <div class="eyebrow-pill">
+        <span class="pulse-dot"></span>
+        <span>{{ data.profile.name }} · {{ data.profile.zodiac }}</span>
+      </div>
+
+      <h1 class="hero-title">
+        Benim <span class="italic-accent">Dijital</span><br>
+        Dünyam
+      </h1>
+
+      <p class="hero-tagline">“{{ data.profile.tagline }}”</p>
+      <p class="hero-bio">{{ data.profile.hero_bio }}</p>
+
+      <div class="hero-cta">
+        <a href="#hakkimda" class="btn btn-primary btn-lg">
+          Dünyamı Keşfet <span aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="btn btn-soft btn-lg" data-open-modal="photoModal">
+          📸 Fotoğraf / Anı Ekle
+        </button>
+      </div>
+
+      <div class="hero-stats" aria-label="Özet bilgiler">
+        <div class="stat-item">
+          <strong id="statCities">{{ data.places | length }}</strong>
+          <span>Keşfedilen Şehir</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <strong id="statCountries">{{ data.dream_countries | length }}</strong>
+          <span>Dünya Hayali</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <strong id="statInterests">{{ data.interests | length }}</strong>
+          <span>İlgi Alanı</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <strong id="statPhotos">{{ data.photos | length }}</strong>
+          <span>Galeri Karesi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal reveal-delay-1">
+      <div class="hero-polaroid-stack">
+        <div class="hero-polaroid back-card" aria-hidden="true"></div>
+        <figure class="hero-polaroid front-card">
+          <span class="tape-strip" aria-hidden="true"></span>
+          <div class="hero-img-wrap">
+            <img src="{{ url_for('static', filename='images/hero-diary.jpg') }}" alt="Lavanta, kamera ve açık seyahat defteri temalı dijital günlük köşesi">
+          </div>
+          <figcaption class="polaroid-caption">
+            <span>Birinci sınıf hayalleri, kamera &amp; kod</span>
+            <small>2026</small>
+          </figcaption>
+        </figure>
+
+        <div class="floating-badge badge-top">
+          <span>💻</span>
+          <div>
+            <strong>Yazılım Müh.</strong>
+            <small>1. Sınıf Öğrencisi</small>
+          </div>
+        </div>
+
+        <div class="floating-badge badge-bottom">
+          <span>♓</span>
+          <div>
+            <strong>Balık Ruhu</strong>
+            <small>Hayalperest · Sezgisel</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#hakkimda" class="scroll-cue" aria-label="Aşağı kaydır">
+    <span>Keşfe Başla</span>
+    <span class="scroll-arrow">↓</span>
+  </a>
+</section>
+
+<!-- ==================== HAKKIMDA ==================== -->
+<section class="section section-light" id="hakkimda">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">01 · Kişiliğim &amp; Hikâyem</span>
+      <h2>Hakkımda</h2>
+      <p>Teknolojiyle düşünen, sanatla hisseden ve yeni yolları keşfetmekle büyüyen bir üniversite öğrencisi.</p>
+    </div>
+
+    <div class="about-grid">
+      <aside class="identity-card reveal">
+        <div class="identity-top">
+          <div class="avatar-monogram" aria-hidden="true">EA</div>
+          <div>
+            <h3>{{ data.profile.name }}</h3>
+            <p>{{ data.profile.role }}</p>
+          </div>
+        </div>
+
+        <div class="identity-divider"></div>
+
+        <ul class="identity-facts">
+          {% for fact in data.profile.quick_facts %}
+          <li>
+            <span>{{ fact.label }}</span>
+            <strong>{{ fact.value }}</strong>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <div class="identity-pillars">
+          <span class="pillar-chip">✦ Teknoloji</span>
+          <span class="pillar-chip">✦ Fotoğrafçılık</span>
+          <span class="pillar-chip">✦ Seyahat</span>
+          <span class="pillar-chip">✦ Gönüllülük</span>
+        </div>
+      </aside>
+
+      <div class="about-story reveal reveal-delay-1">
+        {% for paragraph in data.profile.about_paragraphs %}
+        <p class="story-paragraph">{{ paragraph }}</p>
+        {% endfor %}
+
+        <div class="essence-grid">
+          <div class="essence-card">
+            <span class="essence-icon">🎓</span>
+            <h4>Eğitim Hayatım</h4>
+            <p>Yazılım Mühendisliği 1. sınıfta temel algoritmalar, programlama ve proje geliştirme yolculuğuma sağlam adımlarla başlıyorum.</p>
+          </div>
+          <div class="essence-card">
+            <span class="essence-icon">📷</span>
+            <h4>Gözlem &amp; Estetik</h4>
+            <p>Sokaklardaki ışığı, gökyüzünün lila tonlarını ve sıradan anların sakladığı duyguları yakalamak benim için bir terapi gibi.</p>
+          </div>
+          <div class="essence-card">
+            <span class="essence-icon">🌍</span>
+            <h4>Merak &amp; Kültür</h4>
+            <p>Yeni şehirler, yeni insanlar ve farklı bakış açıları; dünyaya daha geniş ve daha empatik bakmamı sağlıyor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BALIK BURCU ==================== -->
+<section class="section section-twilight" id="balik-burcu">
+  <canvas class="starfield-canvas" id="starfieldCanvas" aria-hidden="true"></canvas>
+
+  <div class="container twilight-content">
+    <div class="section-heading section-heading-light reveal">
+      <span class="section-kicker kicker-light">02 · Duygularım &amp; İç Dünyam</span>
+      <h2><span class="pisces-symbol" aria-hidden="true">♓</span> Balık Burcu</h2>
+      <p class="pisces-quote">“{{ data.pisces.quote }}”</p>
+    </div>
+
+    <div class="pisces-showcase">
+      <div class="pisces-art-card reveal">
+        <div class="pisces-arch">
+          <img src="{{ url_for('static', filename='images/pisces-world.jpg') }}" alt="Gece gökyüzünde ve su yansımalarında süzülen iki inci renkli balık illüstrasyonu">
+        </div>
+        <div class="pisces-meta-strip">
+          <span>Element: <strong>{{ data.pisces.element }}</strong></span>
+          <span>Enerji: <strong>{{ data.pisces.ruling_mood }}</strong></span>
+        </div>
+      </div>
+
+      <div class="pisces-traits reveal reveal-delay-1">
+        {% for trait in data.pisces.traits %}
+        <article class="trait-card">
+          <span class="trait-index">0{{ loop.index }}</span>
+          <div>
+            <h3>{{ trait.title }}</h3>
+            <p>{{ trait.description }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- İnteraktif İç Dünya Günlüğü -->
+    <div class="inner-diary reveal">
+      <div class="inner-diary-head">
+        <div>
+          <h3>🌙 İç Dünya Notlarım</h3>
+          <p>Aklımdan ve kalbimden geçen küçük günlük sayfaları.</p>
+        </div>
+        <div class="inner-diary-actions">
+          <div class="mood-filters" id="moodFilters">
+            <button type="button" class="pill-filter active" data-mood="Tümü">Tümü</button>
+            <button type="button" class="pill-filter" data-mood="Hayalperest">Hayalperest</button>
+            <button type="button" class="pill-filter" data-mood="İlham Dolu">İlham Dolu</button>
+            <button type="button" class="pill-filter" data-mood="Huzurlu">Huzurlu</button>
+            <button type="button" class="pill-filter" data-mood="Duygusal">Duygusal</button>
+          </div>
+          <button type="button" class="btn btn-lilac btn-sm" data-open-modal="piscesNoteModal">+ Not Ekle</button>
+        </div>
+      </div>
+
+      <div class="pisces-notes-grid" id="piscesNotesGrid">
+        <!-- JS tarafından doldurulur (SSR fallback aşağıda) -->
+        {% for note in data.pisces.notes %}
+        <article class="diary-note-card" data-note-id="{{ note.id }}" data-mood="{{ note.mood }}">
+          <div class="note-card-top">
+            <span class="mood-chip">{{ note.mood }}</span>
+            <time>{{ note.date }}</time>
+          </div>
+          <h4>{{ note.title }}</h4>
+          <p>{{ note.content }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== İLGİ ALANLARIM ==================== -->
+<section class="section section-soft" id="ilgi-alanlarim">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">03 · Beni Ben Yapan Tutkular</span>
+      <h2>İlgi Alanlarım</h2>
+      <p>Hem adrenalin ve hareketi hem de estetik, sakinlik ve teknolojiyi aynı kalpte taşıyorum.</p>
+    </div>
+
+    <div class="interests-grid">
+      {% for item in data.interests %}
+      <article class="interest-card accent-{{ item.accent }} reveal" tabindex="0">
+        <div class="interest-icon-box">
+          {{ interest_icon(item.icon) }}
+        </div>
+        <div class="interest-body">
+          <h3>{{ item.name }}</h3>
+          <span class="interest-tagline">{{ item.tagline }}</span>
+          <p>{{ item.description }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MÜZİK & RUH HÂLİ KÖŞESİ ==================== -->
+<section class="section section-music" id="muzik-ruhhali">
+  <div class="container">
+    <div class="section-heading section-heading-row reveal">
+      <div>
+        <span class="section-kicker">03.5 · Anımın Arka Planı</span>
+        <h2>Müzik &amp; Ruh Hâli Köşesi</h2>
+        <p>Kod yazarken, yolculuğa çıkarken ya da hayal kurarken ruh hâlime eşlik eden çalma listelerim.</p>
+      </div>
+      <div class="music-head-actions">
+        <button type="button" class="btn btn-soft btn-sm" data-open-modal="musicNowModal">✎ Ruh Hâlimi Güncelle</button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="playlistModal">+ Liste Ekle</button>
+      </div>
+    </div>
+
+    <div class="now-playing-card reveal" id="nowPlayingCard">
+      <div class="vinyl-disc" aria-hidden="true">
+        <span class="vinyl-center">♫</span>
+      </div>
+      <div class="now-playing-body">
+        <div class="now-playing-top">
+          <span class="live-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="mood-chip mood-chip-light" id="currentMoodBadge">Hayalperest</span>
+        </div>
+        <h3 id="currentTrackTitle">Gece Melodileri &amp; Yağmur Sesi</h3>
+        <p class="now-artist" id="currentTrackArtist">Kod Yazma Modum</p>
+        <p class="now-vibe" id="currentVibeNote">Ruh hâlime eşlik eden sakin melodiler.</p>
+      </div>
+    </div>
+
+    <div class="playlists-grid reveal" id="playlistsGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== KEŞFETTİĞİM YERLER & İNTERAKTİF HARİTA ==================== -->
+<section class="section section-light" id="kesfettigim-yerler">
+  <div class="container">
+    <div class="section-heading section-heading-row reveal">
+      <div>
+        <span class="section-kicker">04 · Ayak İzlerim &amp; Rotalarım</span>
+        <h2>Keşfettiğim Yerler</h2>
+        <p>Haritadaki mor pinlere tıklayarak anılarımı okuyabilir ya da yeni bir gezi durağı ekleyebilirsin.</p>
+      </div>
+      <div class="map-head-actions">
+        <button type="button" class="btn btn-primary" data-open-modal="placeModal">
+          📍 Yeni Gezi Anısı Ekle
+        </button>
+      </div>
+    </div>
+
+    <div class="map-toolbar reveal">
+      <div class="map-mode-switch" role="tablist" aria-label="Harita görünümü">
+        <button type="button" class="mode-btn active" id="modeTurkeyBtn" data-map-mode="turkey">
+          Keşfettiğim Şehirler (<span id="mapTurkeyCount">{{ data.places | length }}</span>)
+        </button>
+        <button type="button" class="mode-btn" id="modeWorldBtn" data-map-mode="world">
+          Dünya Hayalim (<span id="mapWorldCount">{{ data.dream_countries | length }}</span>)
+        </button>
+      </div>
+
+      <div class="map-controls">
+        <button type="button" class="chip-control active" id="toggleRouteBtn">Rotayı Göster</button>
+        <button type="button" class="chip-control" id="resetMapBtn">Haritayı Ortala</button>
+      </div>
+    </div>
+
+    <div class="region-filter-bar reveal" id="regionFilterBar">
+      <button type="button" class="pill-filter active" data-region="Tümü">Tüm Bölgeler</button>
+      <button type="button" class="pill-filter" data-region="İç Anadolu">İç Anadolu</button>
+      <button type="button" class="pill-filter" data-region="Güneydoğu Anadolu">Güneydoğu Anadolu</button>
+      <button type="button" class="pill-filter" data-region="Akdeniz">Akdeniz</button>
+      <button type="button" class="pill-filter" data-region="Karadeniz">Karadeniz</button>
+      <button type="button" class="pill-filter" data-region="Marmara">Marmara</button>
+    </div>
+
+    <div class="map-workspace reveal">
+      <div class="map-frame">
+        <div id="travelMap" class="travel-map" aria-label="İnteraktif gezi haritası"></div>
+        <div id="offlineMapFallback" class="offline-map-fallback" hidden>
+          <p class="offline-note">Çevrimdışı moddasın — tüm şehirlerin aşağıda ve şematik haritada etkileşimli olarak hazır 💜</p>
+          <div id="svgTurkeyFallback" class="svg-map-wrap"></div>
+        </div>
+        <div class="map-hint-bar" id="mapHintBar">
+          <span>💡</span> Bir pine tıklayarak o şehrin hikâyesini aç · Harita ekleme modunda konum seçmek için pin üzerine tıklayabilirsin.
+        </div>
+      </div>
+
+      <aside class="memory-panel" id="memoryPanel" aria-live="polite">
+        <div class="memory-photo-wrap">
+          <img id="memoryPhoto" src="{{ data.places[0].photo }}" alt="{{ data.places[0].name }}">
+          <span class="memory-badge" id="memoryRegion">{{ data.places[0].region }}</span>
+          <span class="memory-photo-count" id="memoryPhotoCount">1 / 1</span>
+          <button type="button" class="city-slide-nav prev" id="cityPhotoPrev" aria-label="Önceki şehir fotoğrafı" hidden>‹</button>
+          <button type="button" class="city-slide-nav next" id="cityPhotoNext" aria-label="Sonraki şehir fotoğrafı" hidden>›</button>
+          <div class="city-photo-dots" id="cityPhotoDots"></div>
+        </div>
+        <div class="memory-content">
+          <div class="memory-head">
+            <h3 id="memoryTitle">{{ data.places[0].name }}</h3>
+            <span class="mood-chip mood-chip-light" id="memoryMood">{{ data.places[0].mood }}</span>
+          </div>
+          <p class="memory-date" id="memoryDate">🗓 {{ data.places[0].date }}</p>
+          <p class="memory-highlight" id="memoryHighlight">{{ data.places[0].highlight }}</p>
+          <p class="memory-note" id="memoryNote">{{ data.places[0].note }}</p>
+
+          <div class="memory-actions" id="memoryActions">
+            <button type="button" class="btn btn-primary btn-sm" id="addCityPhotoBtn">+ Fotoğraf</button>
+            <button type="button" class="btn btn-soft btn-sm" id="editSelectedPlaceBtn">✎ Düzenle</button>
+            <button type="button" class="btn btn-ghost-danger btn-sm" id="deleteCityPhotoBtn" hidden>Kareyi Sil</button>
+            <button type="button" class="btn btn-ghost-danger btn-sm" id="deleteSelectedPlaceBtn" hidden>Şehri Sil</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Tüm şehirlerin hızlı seçim şeridi -->
+    <div class="city-chip-shelf reveal" id="cityChipShelf" aria-label="Keşfedilen şehirler listesi"></div>
+  </div>
+</section>
+
+<!-- ==================== FOTOĞRAF GALERİM ==================== -->
+<section class="section section-soft" id="galeri">
+  <div class="container">
+    <div class="section-heading section-heading-row reveal">
+      <div>
+        <span class="section-kicker">05 · Objektifimden Anılar</span>
+        <h2>Fotoğraf Galerim</h2>
+        <p>Her fotoğrafın anlatacak kendine ait bir hikâyesi vardır. Kendi çektiğin fotoğrafları anında yükleyebilir ve anılarını büyütebilirsin.</p>
+      </div>
+      <button type="button" class="btn btn-primary" data-open-modal="photoModal">
+        📸 Yeni Fotoğraf Yükle
+      </button>
+    </div>
+
+    <div class="gallery-filters reveal" id="galleryFilters">
+      <button type="button" class="pill-filter active" data-category="Tümü">Tümü</button>
+      <button type="button" class="pill-filter" data-category="Günlük">Günlük</button>
+      <button type="button" class="pill-filter" data-category="Doğa">Doğa</button>
+      <button type="button" class="pill-filter" data-category="Seyahat">Seyahat</button>
+      <button type="button" class="pill-filter" data-category="Şehir">Şehir</button>
+      <button type="button" class="pill-filter" data-category="Anılar">Anılar</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== DÜNYA HAYALİM ==================== -->
+<section class="section section-dream" id="dunya-hayalim">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">06 · Pasaportumda Olmasını Dilediklerim</span>
+      <h2>Dünya Hayalim</h2>
+      <p>Bir gün valizimi ve fotoğraf makinemi alıp sokaklarını adımlamak istediğim altı özel ülke.</p>
+    </div>
+
+    <div class="world-grid" id="worldGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== HAYALLERİM VE HEDEFLERİM ==================== -->
+<section class="section section-light" id="hedeflerim">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">07 · Geleceğe Çizdiğim Yol</span>
+      <h2>Hayallerim ve Hedeflerim</h2>
+      <p>Her adımın bir anlamı var. Tamamladığın adımları işaretleyerek ilerlemeni takip edebilirsin.</p>
+    </div>
+
+    <div class="goal-progress-wrap reveal">
+      <div class="goal-progress-label">
+        <span>Yolculuk İlerlemem</span>
+        <strong id="goalProgressText">0 / {{ data.goals | length }}</strong>
+      </div>
+      <div class="goal-progress-bar">
+        <div class="goal-progress-fill" id="goalProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="timeline" id="goalsTimeline"></div>
+  </div>
+</section>
+
+<!-- ==================== SOSYAL HAYATIM ==================== -->
+<section class="section section-soft" id="sosyal-hayatim">
+  <div class="container">
+    <div class="section-heading section-heading-row reveal">
+      <div>
+        <span class="section-kicker">08 · Topluluk &amp; Paylaşım</span>
+        <h2>Sosyal Hayatım</h2>
+        <p>Gençlik Meclisi, gönüllülük çalışmalarım ve bana ilham katan etkinlikler.</p>
+      </div>
+      <button type="button" class="btn btn-soft" data-open-modal="socialModal">
+        + Etkinlik Ekle
+      </button>
+    </div>
+
+    <div class="social-grid" id="socialGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== PROJELERİM ==================== -->
+<section class="section section-light" id="projelerim">
+  <div class="container">
+    <div class="section-heading section-heading-row reveal">
+      <div>
+        <span class="section-kicker">09 · Kod &amp; Araştırma</span>
+        <h2>Projelerim</h2>
+        <p>Yazılım geliştirme yolculuğum ve TÜBİTAK çalışmalarım.</p>
+      </div>
+      <button type="button" class="btn btn-primary" data-open-modal="projectModal">
+        + Proje Ekle
+      </button>
+    </div>
+
+    <div class="project-filters reveal" id="projectFilters">
+      <button type="button" class="pill-filter active" data-proj-cat="Tümü">Tümü</button>
+      <button type="button" class="pill-filter" data-proj-cat="Yazılım">Yazılım</button>
+      <button type="button" class="pill-filter" data-proj-cat="TÜBİTAK">TÜBİTAK</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== ZİYARETÇİ DEFTERİ & EĞLENCELİ SAYAÇ ==================== -->
+<section class="section section-dream" id="ziyaretci-defteri">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-kicker">10 · Senden Küçük Bir İz</span>
+      <h2>Ziyaretçi Defteri &amp; Tıkla Sayacı</h2>
+      <p>Dijital dünyama uğradığın için teşekkürler! Küçük bir selam bırakabilir ya da eski sitemin hatırası olan butona tıklayabilirsin.</p>
+    </div>
+
+    <div class="guestbook-layout">
+      <!-- Eski sitenin sevilen "Tıkla" butonu -->
+      <aside class="fun-counter-card reveal">
+        <span class="fun-kicker">✦ İlk Sitemden Hatıra ✦</span>
+        <h3>Tıkla &amp; Enerji Bırak</h3>
+        <p class="fun-count-display">
+          <strong id="funCountNumber">{{ data.fun_counter.count if data.fun_counter else 0 }}</strong>
+          <span>kez tıklandı</span>
+        </p>
+        <div class="fun-btn-stage" id="funBtnStage">
+          <button type="button" class="fun-click-btn" id="funClickBtn">
+            💜 Tıkla
+          </button>
+        </div>
+        <p class="fun-message" id="funCountMessage">İlk tıklama senden olsun mu? ✨</p>
+      </aside>
+
+      <!-- Ziyaretçi Defteri -->
+      <div class="guestbook-panel reveal reveal-delay-1">
+        <form id="guestbookForm" class="guestbook-form">
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="gbName">Adın / Takma Adın</label>
+              <input type="text" id="gbName" name="name" maxlength="50" placeholder="Örn: Selin">
+            </div>
+            <div class="form-field">
+              <label for="gbMood">Emoji / His</label>
+              <select id="gbMood" name="mood">
+                <option value="💜">💜 Sevgiyle</option>
+                <option value="✨">✨ İlhamla</option>
+                <option value="🌸">🌸 Tebessümle</option>
+                <option value="♓">♓ Balık Ruhu</option>
+                <option value="📸">📸 Fotoğraf Sever</option>
+                <option value="🚀">🚀 Başarılar</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="gbMessage">Notun *</label>
+            <textarea id="gbMessage" name="message" rows="2" maxlength="320" placeholder="Buradan geçerken bana küçük bir not bırak..." required></textarea>
+          </div>
+          <div class="gb-form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Deftere Yaz</button>
+          </div>
+        </form>
+
+        <div class="guestbook-list" id="guestbookList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
